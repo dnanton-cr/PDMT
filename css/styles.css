@@ -1,0 +1,63 @@
+:root{color-scheme:light;--bg:#fff;--wheat:#fbf5e8;--ink:#2b2116;--muted:#6d6050;--green:#127a08;--green-d:#0c5a05;--crust:#8f5415;--line:#e9ddc5;--display:'Libre Bodoni',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.15}
+h1{font-size:1.7rem;font-style:italic;font-weight:500}
+.w{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
+.pad{padding-top:40px;padding-bottom:40px}
+.band{background:var(--wheat)}
+.muted,small{color:var(--muted)}
+.demo{background:#fff3c4;text-align:center;padding:6px 16px;font-size:.9rem}
+body>header{position:sticky;top:0;background:var(--bg);border-bottom:3px solid var(--green);z-index:5}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+.brand{font:700 1.15rem var(--display);color:var(--green);text-decoration:none}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--green);color:#fff!important;border:2px solid var(--green);border-radius:999px;padding:8px 18px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn.alt{background:var(--bg);color:var(--green-d)!important}
+.btn:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--crust);outline-offset:2px}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:32px}
+.logo{display:block;width:380px}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:220px 220px 12px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card>img,.nofoto{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nofoto{display:grid;place-content:center;background:var(--wheat);color:var(--muted);border-bottom:1px solid var(--line)}
+.info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3,.info p{margin:0}
+.price{margin-top:auto!important;font-weight:700;color:var(--crust)}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.two.top{align-items:start}
+.two>*{min-width:0}
+.fam{width:300px;margin:auto;border-radius:12px}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.logo{margin:auto}.hero>div{text-align:center}}
+.stack{display:grid;gap:12px;align-content:start}
+.narrow{max-width:460px}
+label{display:grid;gap:4px;font-weight:600}
+label.check{display:flex;gap:8px;align-items:center}
+.check input{width:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>input,.row>select,.row>label{flex:1;min-width:150px;width:auto}
+.lines{list-style:none;padding:0}
+.lines li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.lines li>span:not(.thumb){flex:1;min-width:0;overflow-wrap:anywhere}
+.q{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:var(--bg);color:var(--green-d);cursor:pointer;font-size:1.2rem}
+.totals div{display:flex;justify-content:space-between}
+.big{font-size:1.2rem;border-top:2px solid var(--green);margin-top:6px;padding-top:6px}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;background:var(--wheat);flex:none}
+.preview{width:220px;border-radius:8px}
+.on{color:var(--green-d)}.off{color:#a3261b}
+.tabs{gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-current="true"]{color:var(--green-d);border-color:var(--green)}
+.order{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.order label{max-width:240px}
+footer{background:var(--green);color:#fff}
+footer a{color:#fff}

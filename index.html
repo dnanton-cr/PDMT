@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Pan de mi Tata</title>
+<meta name="description" content="Pan 100% masa madre hecho en Sabana Norte, San José. Haga su pedido en línea.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="demo" class="demo" hidden>Modo demostración: falta conectar Firebase. Los pedidos solo quedan en este navegador.</div>
+<header><div class="w bar"><a class="brand" href="#inicio">El Pan de mi Tata</a>
+<nav><a href="#productos">Productos</a><a href="#nosotros">Nosotros</a><a class="btn" href="#pedido">Mi pedido (<span id="count">0</span>)</a></nav></div></header>
+<main id="inicio">
+<section class="w hero"><div>
+<img class="logo" src="img/logo.jpg" alt="El Pan de mi Tata, 100% masa madre">
+<h1>Un placer saludable que nos alimenta</h1>
+<p id="aviso"></p>
+<a class="btn" href="#productos">Ver los panes</a></div>
+<img class="photo" src="img/portada.jpg" alt="Panes artesanales de masa madre"></section>
+<section class="band" id="productos"><div class="w pad"><h2>Nuestros productos</h2>
+<p class="muted">Saludables, sin preservantes y hechos con masa madre.</p><div class="grid" id="grid">Cargando productos…</div></div></section>
+<section class="w pad two" id="nosotros"><div><h2>Somos un negocio familiar</h2>
+<p>Estamos comprometidos con la alimentación saludable, con un balance de fibra, proteínas y calorías. Horneamos en Sabana Norte, San José.</p>
+<h3>¿Qué es la masa madre?</h3><p>Una levadura natural que nace de fermentar harina y agua. Sustituye a la levadura industrial.</p></div>
+<img class="fam" src="img/nosotros.jpg" alt="La familia de El Pan de mi Tata"></section>
+<section class="band" id="pedido"><div class="w pad two top">
+<div><h2>Su pedido</h2><ul class="lines" id="cart"></ul><div id="totales" class="totals"></div>
+<div id="previos" hidden><h3>Sus pedidos anteriores</h3><p class="muted">Guardados en este dispositivo.</p><ul class="lines" id="hist"></ul></div></div>
+<form id="form" class="stack">
+<label>Nombre<input id="nombre" required maxlength="80" autocomplete="name"></label>
+<label>Teléfono<input id="telefono" type="tel" required minlength="8" maxlength="20" autocomplete="tel"></label>
+<label>Correo (opcional)<input id="correo" type="email" maxlength="100" autocomplete="email"></label>
+<label>Entrega<select id="entrega"><option value="recoge">Recojo en Sabana Norte</option><option value="domicilio">Entrega a domicilio</option></select></label>
+<label>Dirección de entrega<textarea id="direccion" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
+<label>Forma de pago<select id="pago"><option>SINPE Móvil</option><option>Efectivo</option><option>Transferencia</option></select></label>
+<label>Notas<textarea id="notas" rows="2" maxlength="500"></textarea></label>
+<p class="muted">Usamos sus datos solo para preparar, entregar y dar seguimiento a sus pedidos.</p>
+<button class="btn" id="enviar">Enviar pedido</button>
+<p id="msg" role="status"></p>
+<a class="btn alt" id="wa" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a>
+</form></div></section>
+</main>
+<footer><div class="w pad">El Pan de mi Tata · Sabana Norte, San José, Costa Rica · <a href="admin.html">Administración</a></div></footer>
+<script type="module" src="js/tienda.js"></script>
+</body>
+</html>

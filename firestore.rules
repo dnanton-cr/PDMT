@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function texto(v, max) { return v is string && v.size() <= max; }
+
+    match /productos/{id} {
+      allow read: if resource.data.activo == true || esAdmin();
+      allow write: if esAdmin();
+    }
+    match /ajustes/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+    match /pedidos/{id} {
+      // El público solo puede CREAR pedidos; nunca leerlos ni modificarlos.
+      allow create: if esAdmin() || (
+        request.resource.data.keys().hasOnly(['creado','estado','cliente','entrega','pago','notas','items','subtotal','envio','total','porConfirmar'])
+        && request.resource.data.keys().hasAll(['creado','estado','cliente','entrega','pago','items','total'])
+        && request.resource.data.estado == 'nuevo'
+        && texto(request.resource.data.creado, 30)
+        && texto(request.resource.data.entrega, 20)
+        && texto(request.resource.data.pago, 30)
+        && texto(request.resource.data.notas, 500)
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 30
+        && request.resource.data.subtotal is number
+        && request.resource.data.envio is number
+        && request.resource.data.total is number
+        && request.resource.data.porConfirmar is bool
+        && request.resource.data.cliente.keys().hasOnly(['nombre','telefono','correo','direccion'])
+        && texto(request.resource.data.cliente.nombre, 80)
+        && texto(request.resource.data.cliente.telefono, 20)
+        && texto(request.resource.data.cliente.correo, 100)
+        && texto(request.resource.data.cliente.direccion, 300));
+      allow read, update, delete: if esAdmin();
+    }
+    match /clientes/{id} {
+      allow read, write: if esAdmin();
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false; // se crea a mano en la consola
+    }
+  }
+}

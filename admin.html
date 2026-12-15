@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administración · El Pan de mi Tata</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="demo" class="demo" hidden>Modo demostración: sin contraseña y con datos guardados solo en este navegador.</div>
+<header><div class="w bar"><a class="brand" href="index.html">El Pan de mi Tata</a><button class="btn alt" id="salir" hidden>Salir</button></div></header>
+<main class="w pad">
+<form id="login" class="stack narrow" hidden><h2>Ingresar</h2>
+<label>Correo<input id="l-correo" type="email" required autocomplete="username"></label>
+<label>Contraseña<input id="l-clave" type="password" required autocomplete="current-password"></label>
+<button class="btn">Ingresar</button></form>
+<p id="estado" role="status"></p>
+<div id="panel" hidden>
+<nav class="tabs"><button data-tab="productos" aria-current="true">Productos</button><button data-tab="pedidos">Pedidos</button><button data-tab="clientes">Clientes</button><button data-tab="ajustes">Ajustes</button></nav>
+
+<section data-panel="productos"><div class="two top">
+<div><h2>Productos</h2><button class="btn alt" id="sembrar" hidden>Cargar productos iniciales</button><ul class="lines" id="l-productos"></ul></div>
+<form id="f-producto" class="stack"><h3 id="t-producto">Nuevo producto</h3>
+<label>Nombre<input name="nombre" required maxlength="80"></label>
+<label>Categoría<input name="categoria" value="Panes" maxlength="40"></label>
+<label>Precio en colones (vacío = a confirmar)<input name="precio" type="number" min="0" step="1"></label>
+<label>Descripción<textarea name="descripcion" rows="3" maxlength="400"></textarea></label>
+<label>Alérgenos<input name="alergenos" maxlength="150"></label>
+<label>Opciones, separadas por comas<input name="opciones" placeholder="Trigo, Integral"></label>
+<label>Orden en la tienda<input name="orden" type="number" value="10"></label>
+<label>Foto<input type="file" id="p-foto" accept="image/*"></label>
+<img id="p-vista" class="preview" alt="Vista previa" hidden><button type="button" class="btn alt" id="p-quitar" hidden>Quitar foto</button>
+<label class="check"><input type="checkbox" name="activo" checked> Activo (visible en la tienda)</label>
+<div class="row"><button class="btn">Guardar</button><button type="button" class="btn alt" id="p-nuevo">Limpiar</button></div></form></div></section>
+
+<section data-panel="pedidos" hidden><h2>Pedidos</h2>
+<div class="row"><input id="buscar" placeholder="Buscar por nombre o teléfono" aria-label="Buscar pedidos"><select id="filtro" aria-label="Estado"><option value="">Todos los estados</option></select><button class="btn alt" id="csv">Descargar CSV</button></div>
+<p id="resumen" class="muted"></p><div id="l-pedidos"></div>
+<details><summary>Registrar un pedido recibido por teléfono o WhatsApp</summary>
+<form id="f-pedido" class="stack narrow">
+<label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono" required></label>
+<label>Dirección de entrega<textarea name="direccion" rows="2"></textarea></label>
+<label>Entrega<select name="entrega"><option value="recoge">Recoge</option><option value="domicilio">A domicilio</option></select></label>
+<label>Forma de pago<select name="pago"><option>SINPE Móvil</option><option>Efectivo</option><option>Transferencia</option></select></label>
+<div id="cantidades" class="stack"></div><p id="t-pedido" class="totals"></p>
+<button class="btn">Guardar pedido</button></form></details></section>
+
+<section data-panel="clientes" hidden><div class="two top"><div><h2>Clientes</h2><input id="buscar-c" placeholder="Buscar" aria-label="Buscar clientes"><ul class="lines" id="l-clientes"></ul></div>
+<div><form id="f-cliente" class="stack"><h3>Datos del cliente</h3>
+<label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono" required></label>
+<label>Correo<input name="correo" type="email"></label><label>Dirección de entrega<textarea name="direccion" rows="2"></textarea></label>
+<label>Notas<textarea name="notas" rows="2"></textarea></label><button class="btn">Guardar cliente</button></form>
+<h3>Pedidos anteriores</h3><ul class="lines" id="c-pedidos"><li>Elija un cliente.</li></ul></div></div></section>
+
+<section data-panel="ajustes" hidden><h2>Ajustes</h2><form id="f-ajustes" class="stack narrow">
+<label>WhatsApp de la panadería (con 506)<input name="whatsapp" placeholder="50688888888"></label>
+<label>Costo de envío en colones<input name="envio" type="number" min="0" value="0"></label>
+<label>Aviso en la portada<input name="aviso" maxlength="200" placeholder="Horneamos martes y viernes"></label>
+<button class="btn">Guardar ajustes</button></form></section>
+</div>
+</main>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
