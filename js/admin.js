@@ -1,4 +1,4 @@
-import { DEMO, init, list, save, remove, newId, getAjustes, saveAjustes, onUser, login, logout } from "./data.js";
+import { DEMO, init, list, save, remove, newId, getAjustes, saveAjustes, onUser, login, loginGoogle, logout } from "./data.js";
 import { SEED } from "./seed.js";
 import { $, esc, money, fecha, tel, fotoSegura, calcular, textoTotal } from "./util.js";
 
@@ -180,11 +180,21 @@ await run(async () => {
     $("#login").hidden = !!user; $("#panel").hidden = true; $("#salir").hidden = !user || DEMO;
     if (!user) return;
     try { await recargar(); $("#panel").hidden = false; say(""); }
-    catch (err) { console.error(err); say("Esta cuenta no tiene permiso de administración. Revise la colección «admins» en Firestore."); }
+    catch (err) {
+      console.error(err);
+      say(err.code === "permission-denied"
+        ? `La cuenta ${user.email} aún no es administradora. En Firestore cree la colección «admins» con un documento cuyo ID sea: ${user.uid} — luego recargue esta página.`
+        : "No se pudieron cargar los datos: " + (err.code || err.message));
+    }
   }));
 })();
 $("#login").addEventListener("submit", async e => {
   e.preventDefault(); say("Ingresando…");
   try { await login($("#l-correo").value, $("#l-clave").value); } catch { say("Correo o contraseña incorrectos."); }
 });
+$("#google").onclick = async () => {
+  say("Abriendo Google…");
+  try { await loginGoogle(); say(""); }
+  catch (err) { console.error(err); say("No se pudo ingresar con Google: " + (err.code || err.message)); }
+};
 $("#salir").onclick = () => logout();

@@ -60,4 +60,5 @@ export async function saveAjustes(a) {
 
 export const onUser = cb => DEMO ? cb({ email: "demostración" }) : au.onAuthStateChanged(auth, cb);
 export const login = (e, p) => au.signInWithEmailAndPassword(auth, e, p);
+export const loginGoogle = () => au.signInWithPopup(auth, new au.GoogleAuthProvider());
 export const logout = () => au.signOut(auth);
